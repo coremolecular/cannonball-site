@@ -9,11 +9,11 @@
 <style>
 :root{--ink:#181815;--grey:#85827a;--line:#e2ddd0;--accent:#181815;--gold:#D4AF37;--bg:#FDFDFD}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-main{width:min(620px,calc(100% - 48px));margin:clamp(48px,7vw,96px) 0 96px clamp(24px,27.7vw,388px)}
+main{max-width:620px;margin:clamp(48px,7vw,96px) 24px 96px clamp(24px,27.7vw,388px)}
 .pic{width:116px;height:116px;display:block}
 .who{margin-top:46px}
 .grey{color:var(--grey)}
@@ -59,7 +59,7 @@ main{width:min(620px,calc(100% - 48px));margin:clamp(48px,7vw,96px) 0 96px clamp
   <div class="block">
     <p class="grey">Also building:</p>
     <a class="app" href="/athlete/">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#fff"/><path d="M8 36 21 11h6l13 25h-8l-4-9h-8l-4 9Z" fill="#000"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#fff"/><path d="M12.5 36 24 14.5 35.5 36" fill="none" stroke="#000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span><span style="display:block">Athlete</span><span class="grey">Training app for iPhone and Apple Watch</span></span>
     </a>
   </div>
