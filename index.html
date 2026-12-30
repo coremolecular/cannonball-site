@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathaniel “Cannonball” Ellis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#181815;--grey:#85827a;--line:#e2ddd0;--accent:#181815;--gold:#D4AF37;--bg:#FDFDFD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{width:min(620px,calc(100% - 48px));margin:clamp(48px,7vw,96px) 0 96px clamp(24px,27.7vw,388px)}
+.pic{width:116px;height:116px;display:block}
+.who{margin-top:46px}
+.grey{color:var(--grey)}
+.btn{margin-top:30px;display:inline-flex;align-items:center;min-height:41px;padding:8px 17px;border:0;border-radius:6px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+.btn:hover{background:#3a3a33}
+.pic{object-fit:cover;border-bottom:2px solid var(--gold)}
+.name{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:20px}
+.it{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;color:var(--grey)}
+.block{margin-top:56px}
+.u{text-decoration:none;border-bottom:1px solid var(--gold)}
+.rows{margin-top:16px;display:grid;gap:17px}
+.row{display:grid;grid-template-columns:202px minmax(0,1fr);gap:12px;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;width:100%}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding:14px;background:#000;color:#fff;border-radius:6px;text-decoration:none}
+.app svg{width:44px;height:44px}
+.app .grey{color:#a8a8a8}
+.app:hover{background:#222}
+.note{margin-top:56px;font-size:13px;color:var(--grey)}
+@media(max-width:560px){.row{grid-template-columns:150px minmax(0,1fr)}main{margin-left:24px}}
+@media(max-width:380px){.row{grid-template-columns:minmax(0,1fr)}.row{gap:0}}
+</style>
+</head>
+<body>
+<main>
+  <img class="pic" src="photo.jpg" alt="Standing on a granite boulder against a blue sky, arms out">
+
+  <div class="who">
+    <p class="name">Nathaniel “Cannonball” Ellis</p>
+    <p class="it">Aspiring MMA Fighter</p>
+  </div>
+  <a class="btn" href="/athlete/" style="text-decoration:none">Try the Athlete app</a>
+
+  <div class="block">
+    <p class="grey">Contact:</p>
+    <p><a class="u" href="https://www.instagram.com/giantslayermma/">@giantslayermma</a></p>
+  </div>
+
+
+  <div class="block">
+    <p class="grey">About:</p>
+    <p style="margin-top:16px">I'm Nathaniel Ellis, a 20-year-old mechanical engineering student at CU Boulder. I've had two boxing matches and I'm starting grappling for my first amateur MMA fight, while chasing a 405 lb bench and a 4:30 mile.</p>
+  </div>
+
+  <div class="block">
+    <p class="grey">Also building:</p>
+    <a class="app" href="/athlete/">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#fff"/><path d="M8 36 21 11h6l13 25h-8l-4-9h-8l-4 9Z" fill="#000"/></svg>
+      <span><span style="display:block">Athlete</span><span class="grey">Training app for iPhone and Apple Watch</span></span>
+    </a>
+  </div>
+
+</main>
+
+</body>
+</html>

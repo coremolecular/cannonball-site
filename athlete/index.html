@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athlete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+body.old{--bg:#fff;--ink:#141414;--sub:#505050;--rule:#ddd;--panel:#f8f8f8;--grid:#d8d8d8;--lane:#9e9e9e;--route:#141414;--hot:#141414;--btn:#141414;--body:system-ui,-apple-system,"Segoe UI",sans-serif;--head:system-ui,-apple-system,"Segoe UI",sans-serif;--hw:850;--hs:-.06em;--hstyle:normal}
+body.new{--bg:#FDFDFD;--ink:#181815;--sub:#85827a;--rule:#e6e3da;--panel:#F8F5ED;--grid:#e8e2d2;--lane:#b9b2a2;--route:#181815;--hot:#D4AF37;--btn:#181815;--body:Inter,system-ui,sans-serif;--head:"Libre Caslon Text",Georgia,serif;--hw:700;--hs:-.01em;--hstyle:normal}
+p,h1,h2{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #e3e3e3;font:14px/1.3 Inter,system-ui,sans-serif;color:#222}
+.bar .in{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 16px;max-width:1240px;margin:auto}
+.bar b{font-weight:500;color:#666;margin-right:6px}
+.seg{display:inline-flex;border:1px solid #cfcfcf;border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;font:inherit;padding:8px 14px;min-height:40px;cursor:pointer;color:#222}
+.seg button+button{border-left:1px solid #cfcfcf}
+.seg button[aria-pressed=true]{background:#222;color:#fff}
+.bar .lab{color:#666}
+.track svg{display:block;width:100%;height:auto}
+.icon{display:block}
+.head{font-family:var(--head);font-weight:var(--hw);letter-spacing:var(--hs)}
+.sub{color:var(--sub)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 17px;border-radius:6px;background:var(--btn);color:#fff;text-decoration:none}
+/* Layout A: one column */
+.A{width:min(620px,calc(100% - 48px));margin:clamp(40px,6vw,88px) 0 88px clamp(24px,27.7vw,388px)}
+.A .icon{width:116px;height:116px}
+.A .who{margin-top:40px}
+.A .who .head{font-size:22px}
+.A .btn{margin-top:26px}
+.A .track{margin-top:44px}
+.A .block{margin-top:48px}
+.A .rows{margin-top:14px;display:grid;gap:15px}
+.A .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px}
+/* Layout B: wide landing */
+.B .wrap{width:min(1200px,calc(100% - clamp(32px,8vw,100px)));margin-inline:auto}
+.B header{border-bottom:1px solid var(--rule)}
+.B header .wrap{display:flex;align-items:center;gap:10px;min-height:70px}
+.B header .icon{width:26px;height:26px}
+.B header .head{font-size:1.3rem}
+.B .hero{padding:clamp(44px,7vw,104px) 0 36px}
+.B .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.B h1{font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:1.04;max-inline-size:12ch}
+.B .lead{font-size:clamp(1rem,2.2vw,1.2rem);margin-top:20px;max-inline-size:34ch}
+.B .btn{margin-top:26px}
+.B .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);margin-top:clamp(28px,5vw,56px);padding-top:18px}
+.B .strip span{display:block;font-size:.85rem}
+.B .strip strong{display:block;font-weight:500;margin-top:2px}
+.B .soon{border-top:1px solid var(--rule);padding-block:clamp(44px,7vw,92px)}
+.B .soon .wrap{display:flex;align-items:center;gap:clamp(18px,4vw,36px);flex-wrap:wrap}
+.B .soon .icon{width:clamp(72px,11vw,100px);height:auto}
+.B h2{font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.05;max-inline-size:18ch}
+.B footer{border-top:1px solid var(--rule);padding:22px 0;font-size:.9rem}
+.B footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.B .beta{border-top:1px solid var(--rule);padding-block:clamp(40px,6vw,80px)}
+.B .beta ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.B .beta li{counter-increment:s;border-top:2px solid var(--ink);padding-top:12px}
+.B .beta li strong{display:block;font-weight:500}
+.B .beta li strong::before{content:counter(s) ". "}
+.B .beta li span{display:block;margin-top:4px;font-size:.95rem}
+@media(max-width:800px){.B .beta ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.B .beta ol{grid-template-columns:minmax(0,1fr)}}
+body.A-on .B,body.B-on .A{display:none}
+.mark{font-size:13px;color:var(--sub);margin-top:40px}
+@media(max-width:800px){.B .grid{grid-template-columns:minmax(0,1fr)}.B .strip{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.A{margin-left:24px}.A .row{grid-template-columns:140px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{r:10}}}
+</style>
+</head>
+<body class="old B-on">
+<template id="trk">
+<figure class="track" style="margin:0">
+<svg viewBox="0 0 460 402" role="img" aria-label="A running track with lift, run, swim and ride stops and an Apple Watch">
+  <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--grid)"/></pattern><clipPath id="c"><rect width="460" height="402" rx="7"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="460" height="402" style="fill:var(--panel)"/><rect width="460" height="402" fill="url(#g)"/>
+    <path d="M-50 106H299a134 134 0 0 1 0 268H-50M-50 130H299a110 110 0 0 1 0 220H-50M-50 154H299a86 86 0 0 1 0 172H-50M-50 178H299a62 62 0 0 1 0 124H-50M-50 202H299a38 38 0 0 1 0 76H-50" fill="none" stroke-width="1.35" style="stroke:var(--lane)"/>
+    <path d="M-40 142h339a98 98 0 0 1 0 196H108" stroke-width="3.5" fill="none" style="stroke:var(--route)"/>
+    <path d="M113 333l-8 5 8 5" stroke-width="2" fill="none" style="stroke:var(--route)"/>
+    <g stroke-width="2.5" style="fill:var(--panel);stroke:var(--route)"><circle cx="160" cy="142" r="5"/><circle cx="368" cy="171" r="5"/><circle cx="368" cy="309" r="5"/><circle cx="200" cy="338" r="5"/></g>
+    <g font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" letter-spacing="1" style="fill:var(--sub)"><text x="146" y="126">LIFT</text><text x="380" y="166">RUN</text><text x="380" y="321">SWIM</text><text x="186" y="361">RIDE</text></g>
+    <path d="M299 134V61h70" stroke-dasharray="3 4" fill="none" style="stroke:var(--lane)"/>
+    <circle class="dot" cx="299" cy="142" r="7" stroke-width="3" style="fill:var(--hot);stroke:var(--panel)"/>
+    <g transform="translate(368 8)">
+      <path d="M17 -12h36l-3 20H20Z" fill="#3a3a3a"/><path d="M20 94h30l3 22H17Z" fill="#3a3a3a"/>
+      <rect x="0" y="6" width="70" height="88" rx="19" fill="#1c1c1e"/>
+      <rect x="2" y="8" width="66" height="84" rx="17" fill="none" stroke="#4a4a4c" stroke-width="1"/>
+      <rect x="69" y="30" width="6" height="15" rx="3" fill="#5a5a5c"/><path d="M70 33h4M70 36h4M70 39h4M70 42h4" stroke="#2a2a2c" stroke-width=".8"/>
+      <rect x="69" y="54" width="3" height="18" rx="1.5" fill="#4a4a4c"/>
+      <rect x="6" y="12" width="58" height="76" rx="13" fill="#000"/>
+      <text x="13" y="26" font-family="system-ui,sans-serif" font-size="7" font-weight="600" fill="#fff" opacity=".55">9:41</text>
+      <rect x="11" y="33" width="48" height="21" rx="10.5" fill="#fff"/><text x="35" y="46.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" fill="#000">Workout</text>
+      <rect x="11" y="59" width="48" height="21" rx="10.5" fill="#2c2c2e"/><text x="35" y="72.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="600" fill="#fff">Voice log</text>
+    </g>
+  </g>
+</svg>
+</figure>
+</template>
+
+<div class="B">
+  <header><div class="wrap"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="6" fill="#fff" stroke="#e2e2e2"/><path d="M12.5 36 24 14.5 35.5 36" fill="none" stroke="#000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="head">Athlete</span></div></header>
+  <section class="hero"><div class="wrap">
+    <div class="grid">
+      <div>
+        <h1 class="head">Every session. One place.</h1>
+        <p class="lead sub">Lift, run, swim and ride. Plan the week and log it from your wrist.</p>
+        <a class="btn" href="#soonB">Coming soon</a>
+      </div>
+      <div class="slot"></div>
+    </div>
+    <div class="strip">
+      <div><span class="sub">Watch</span><strong>Works without your phone</strong></div>
+      <div><span class="sub">Workouts</span><strong>Lifts, runs, swims, rides</strong></div>
+      <div><span class="sub">Plan</span><strong>Calendar and week view</strong></div>
+    </div>
+  </div></section>
+  <section class="beta" id="betaB"><div class="wrap">
+    <h2 class="head">Try the beta on TestFlight.</h2>
+    <ol><li><strong>Install</strong><span class="sub">Get TestFlight from the App Store on your iPhone.</span></li><li><strong>Accept</strong><span class="sub">Open the Athlete invite link on your iPhone, tap Accept, then Install.</span></li><li><strong>Watch</strong><span class="sub">In the Watch app on your iPhone, find Athlete under Available Apps and tap Install.</span></li><li><strong>Updates</strong><span class="sub">TestFlight tells you when a new build is ready. Each build runs for 90 days.</span></li></ol>
+    <p class="sub" style="margin-top:18px">Invite link coming soon.</p>
+  </div></section>
+  <section class="soon" id="soonB"><div class="wrap">
+    <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff" stroke="#e2e2e2"/><path d="M12.5 36 24 14.5 35.5 36" fill="none" stroke="#000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 class="head">Coming to iPhone and Apple Watch.</h2>
+  </div></section>
+  <footer><div class="wrap"><span>Athlete · part of <a href="/">Cannonball</a></span><span class="sub">cannonball.coach/athlete</span></div></footer>
+</div>
+
+<script>
+{
+const t=document.getElementById('trk');
+document.querySelectorAll('.slot').forEach(s=>s.append(t.content.cloneNode(true)));
+}
+</script>
+</body>
+</html>
